@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fitapi"
+version = "0.1.0"
+description = "Garment fit estimation API"
+requires-python = ">=3.12"
+dependencies = [
+  "fitcore",
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "pydantic>=2.8,<3",
+  "pydantic-settings>=2.4,<3",
+  "sqlalchemy>=2.0,<3",
+  "alembic>=1.13,<2",
+  "rq==2.8.0",
+  "redis>=5,<8",
+  "httpcore>=1.0,<2",
+  "certifi",
+  "beautifulsoup4>=4.12,<5",
+  "python-multipart>=0.0.18",
+  "pillow>=10.4",
+  "anthropic>=2.25,<3",
+  "boto3>=1.34,<2",
+]
+
+[tool.setuptools]
+packages = ["fitapi", "fitapi.routers", "fitapi.extraction"]

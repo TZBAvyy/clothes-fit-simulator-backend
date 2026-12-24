@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpu-worker"
+version = "0.1.0"
+description = "Drapes garments on a mannequin"
+requires-python = ">=3.9"
+dependencies = ["fitcore", "numpy>=1.24", "rq==2.8.0", "redis>=5,<8"]
+
+[project.optional-dependencies]
+# The `pygarment/` source folder must also be on PYTHONPATH; see docs/gpu-worker.md.
+drape = [
+  "pygarment==2.0.2",
+  "numpy==1.26.4",
+  "scipy==1.13.1",
+  "libigl==2.6.3",
+  "cgal==6.0.1.post202410241521",
+  "trimesh==4.12.2",
+  "pyrender==0.1.45",
+]
+
+[tool.setuptools]
+packages = ["gpu_worker", "garments"]
+
+[tool.setuptools.package-data]
+gpu_worker = ["config/*", "fixtures/*"]
