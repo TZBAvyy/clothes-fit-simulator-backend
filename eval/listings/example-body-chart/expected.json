@@ -1,0 +1,7 @@
+{
+  "source": "Made-up example, not a real listing",
+  "status": "needs_garment_measurements",
+  "garment_type": "tshirt",
+  "fabric": {"cotton": 100},
+  "sizes": {}
+}

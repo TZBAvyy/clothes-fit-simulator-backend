@@ -1,0 +1,4 @@
+# Lets a GPU worker on another machine reach Redis through an SSH tunnel; see docs/gpu-worker.md.
+services:
+  redis:
+    ports: ["127.0.0.1:6379:6379"]

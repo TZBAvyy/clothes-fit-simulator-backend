@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, HttpUrl, StringConstraints
 
 Source = Literal["listing", "user", "template_default"]
 JobStatus = Literal["queued", "running", "succeeded", "failed"]
@@ -18,6 +18,8 @@ ListingStatus = Literal[
 ]
 SizeName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=30)]
 Centimetres = Annotated[float, Field(gt=0, lt=400, allow_inf_nan=False)]
+# SQLite drops the time zone. Put it back, or a browser reads the time as local.
+UtcTime = Annotated[datetime, AfterValidator(lambda t: t if t.tzinfo else t.replace(tzinfo=UTC))]
 Label = Literal["too_tight", "tight", "fitted", "relaxed", "loose", "no_data"]
 
 
@@ -110,7 +112,7 @@ class ListingOut(BaseModel):
     fabric: Fabric
     tables: list[ChartOut] = Field(description="Tables found, including body size charts")
     job: JobOut | None
-    created_at: datetime
+    created_at: UtcTime
 
 
 class RangeOut(BaseModel):
@@ -142,7 +144,7 @@ class BodyOut(BaseModel):
     achieved: dict[str, float] | None = Field(
         description="What the mannequin reached. Filled after the first real drape of this body."
     )
-    created_at: datetime
+    created_at: UtcTime
 
 
 class FitIn(Strict):
@@ -214,7 +216,7 @@ class FitOut(BaseModel):
     ease: EaseOut
     job: JobOut | None
     drape: DrapeOut | None
-    created_at: datetime
+    created_at: UtcTime
 
 
 class HealthOut(BaseModel):

@@ -6,6 +6,7 @@ import logging
 import subprocess
 import sys
 import uuid
+from datetime import datetime, timedelta
 
 import pytest
 from alembic.autogenerate import compare_metadata
@@ -36,6 +37,8 @@ def test_manual_listing_is_confirmed_and_keeps_its_source(offline):
         "value": 50, "source": "user", "confidence": 1, "original_value": None, "original_unit": None
     }  # fmt: skip
     assert uuid.UUID(listing["id"]).version == 4
+    read = offline.get(f"/v1/listings/{listing['id']}").json()
+    assert datetime.fromisoformat(read["created_at"]).utcoffset() == timedelta(0)
 
 
 def test_health_without_redis(offline):

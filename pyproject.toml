@@ -9,6 +9,7 @@ ignore = ["RUF001", "RUF002", "RUF003", "UP045", "UP007", "B905", "RUF005", "RUF
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/*" = ["E402", "E501"]
+"eval/report.py" = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["fitapi", "fitcore", "garments", "gpu_worker"]
