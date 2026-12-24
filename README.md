@@ -89,7 +89,8 @@ ANTHROPIC_API_KEY=... .venv/bin/pytest -m live apps/api
 
 ## Limits
 
-- **T-shirts only**, with short or long sleeves.
+- **T-shirts only**, with short or long sleeves. A sleeve much longer than the arm bunches up at the hand, and friction there leaves the
+  shirt looking slightly tighter than it is: at the chest, 1.5% strain against 0.7% for the same shirt with short sleeves.
 - **Not validated.** The thresholds for ease and for the heatmap are guesses, kept in `ease_thresholds.json` and `analysis.json`.
 - **Strain is relative.** The simulated fabric is one default material, whatever the listing says. Fabric only changes the ease labels.
 - **No accounts.** Whoever knows an id can read and delete its data. Do not put this on the open internet with real users' measurements.

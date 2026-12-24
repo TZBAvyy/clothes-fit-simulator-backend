@@ -10,13 +10,14 @@ import pytest
 from gpu_worker.meshes import VERTEX_FIELDS
 
 
-def drape(pit, folder, **options):
+def drape(pit, folder, measurements=None, **options):
     from gpu_worker.smoke import tshirt_request
     from gpu_worker.warp_simulator import WarpSimulator
 
     folder.mkdir()
     stages = []
-    result = WarpSimulator(**options).drape(tshirt_request(pit), folder, stages.append)
+    request = tshirt_request(pit, **(measurements or {}))
+    result = WarpSimulator(**options).drape(request, folder, stages.append)
     assert stages == ["pattern", "body", "simulation", "analysis"]
     return result
 
@@ -57,6 +58,14 @@ def test_one_real_drape_on_the_cpu(tmp_path):
     check_files(result, tmp_path / "shirt")
     assert result["warnings"] == []
     assert result["regions"]["chest"]["gap_cm"]["mean"] < 2
+
+
+@pytest.mark.cpu_sim
+def test_a_long_sleeve_is_not_left_stretched_along_the_arm(tmp_path):
+    long = {"sleeve_length_cm": 50.0}
+    result = drape(52, tmp_path / "shirt", long, allow_cpu=True, resolution=2.0, timeout_seconds=1500)
+    assert result["regions"]["sleeves"]["strain"]["mean"] < 0.01
+    assert result["collisions"]["body"] < 5
 
 
 @pytest.mark.cpu_sim

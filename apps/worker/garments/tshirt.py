@@ -91,6 +91,9 @@ def solve_sleeve_cap(armhole_length, sleeve_length, armhole_depth):
     return cap_height, half_width
 
 
+SLEEVE_OVERLAP = 14.0
+
+
 class SleevePanel(pyg.Panel):
     """Front or back half of a sleeve. `side` is +1 for the wearer's +x arm and -1 for the other."""
 
@@ -124,11 +127,13 @@ class SleevePanel(pyg.Panel):
         raised = max(m["sleeve_opening_cm"] / 2, placement.arm_half_thickness + 1.5)
         top = np.array(placement.arm_centre) + min(raised, self.half_width / 2) * up
         under = top + self.cap_height * along - self.half_width * up
-        # Slide the sleeve along the arm until both ends of its cap clear the torso panel.
+        # Slide the sleeve along the arm until both ends of its cap clear the torso panel, then back a little.
+        # The panels may overlap seen from the front, because they are 5 cm apart in depth. The seam drags the
+        # sleeve up the arm, and over a longer way friction stops a long sleeve early and leaves it stretched.
         shift = max(
             m["shoulder_width_cm"] / 2 + 2.0 - top[0], m["pit_to_pit_cm"] / 2 + 2.0 - under[0]
         ) / np.cos(angle)
-        x, y = top + shift * along
+        x, y = top + (shift - SLEEVE_OVERLAP) * along
         self.rotate_by(Rotation.from_euler("XYZ", [0, 0, -side * placement.arm_angle_deg], degrees=True))
         self.translate_to([side * x, y, z])
 

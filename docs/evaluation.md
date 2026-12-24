@@ -69,12 +69,12 @@ the simulated fabric is not calibrated to a real one. Score thresholds are provi
 
 | Pit to pit (cm) | Chest ease (cm) | Ease label | Drape | Chest strain | Chest gap (cm) | Waist gap (cm) | Chest score | Time (s) | Frames | Warnings |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 46 | -7.8 | too_tight | run | 0.0312 | 0.4687 | 0.8173 | 0.3518 | 540.3 | 2399 | static_equilibrium |
-| 49 | -1.8 | tight | run | 0.0176 | 0.6517 | 1.9481 | 0.1457 | 111.0 | 450 | – |
-| 52 | 4.2 | fitted | run | 0.0075 | 0.7938 | 2.5113 | -0.0121 | 50.9 | 187 | – |
-| 56 | 12.2 | relaxed | run | 0.0044 | 1.1879 | 2.892 | -0.0848 | 90.7 | 335 | – |
-| 60 | 20.2 | loose | run | 0.0048 | 1.5729 | 3.8547 | -0.1552 | 85.7 | 299 | – |
-| 64 | 28.2 | loose | run | 0.0048 | 1.566 | 4.1914 | -0.1498 | 149.3 | 323 | – |
+| 46 | -7.8 | too_tight | run | 0.0307 | 0.4639 | 0.7715 | 0.3429 | 598.0 | 2399 | static_equilibrium |
+| 49 | -1.8 | tight | run | 0.0167 | 0.6312 | 1.9279 | 0.1327 | 59.7 | 227 | – |
+| 52 | 4.2 | fitted | run | 0.007 | 0.8091 | 2.4973 | -0.0163 | 56.4 | 190 | – |
+| 56 | 12.2 | relaxed | run | 0.0042 | 1.2303 | 3.178 | -0.0837 | 138.6 | 477 | – |
+| 60 | 20.2 | loose | run | 0.0056 | 1.4003 | 3.8815 | -0.119 | 141.6 | 452 | – |
+| 64 | 28.2 | loose | run | 0.0045 | 1.4246 | 4.4005 | -0.1245 | 106.5 | 343 | – |
 
 These are real simulations, run with a coarser mesh (`resolution_scale` 2.0) and several at a time.
 Use them for the trend. They do not show how fast a GPU is.
@@ -86,4 +86,4 @@ A drape that reached the frame limit before the cloth came to rest counts as "di
 | Device | Drapes | Mean time (s) | Failed | Did not settle |
 |---|---|---|---|---|
 | GPU | not run | not run | not run | not run |
-| CPU | 6 | 171.3 (from 50.9 to 540.3) | 0 of 6 | 1 of 6 |
+| CPU | 6 | 183.5 (from 56.4 to 598.0) | 0 of 6 | 1 of 6 |

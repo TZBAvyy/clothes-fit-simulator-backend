@@ -5,78 +5,78 @@
  "warnings": [],
  "regions": {
   "chest": {
-   "vertices": 324,
+   "vertices": 326,
    "score": {
-    "mean": -0.0121,
-    "p95": 0.189
+    "mean": -0.0163,
+    "p95": 0.1614
    },
    "gap_cm": {
-    "mean": 0.7938,
-    "p95": 2.1719
+    "mean": 0.8091,
+    "p95": 2.0073
    },
    "strain": {
-    "mean": 0.0075,
-    "p95": 0.0235
+    "mean": 0.007,
+    "p95": 0.0223
    }
   },
   "waist": {
-   "vertices": 316,
+   "vertices": 317,
    "score": {
-    "mean": -0.3236,
+    "mean": -0.321,
     "p95": 0.0
    },
    "gap_cm": {
-    "mean": 2.5113,
-    "p95": 5.3072
+    "mean": 2.4973,
+    "p95": 5.335
    },
    "strain": {
-    "mean": 0.0022,
-    "p95": 0.0068
+    "mean": 0.0021,
+    "p95": 0.0063
    }
   },
   "hips": {
-   "vertices": 317,
+   "vertices": 324,
    "score": {
-    "mean": -0.0107,
+    "mean": -0.0108,
     "p95": 0.0
    },
    "gap_cm": {
-    "mean": 0.5725,
-    "p95": 1.352
+    "mean": 0.5681,
+    "p95": 1.2691
    },
    "strain": {
-    "mean": 0.0045,
-    "p95": 0.0099
+    "mean": 0.0041,
+    "p95": 0.0088
    }
   },
   "shoulders": {
-   "vertices": 298,
+   "vertices": 297,
    "score": {
-    "mean": 0.0543,
-    "p95": 0.2861
+    "mean": 0.0421,
+    "p95": 0.2358
    },
    "gap_cm": {
-    "mean": 0.4651,
-    "p95": 1.0706
+    "mean": 0.46,
+    "p95": 1.0301
    },
    "strain": {
-    "mean": 0.0128,
-    "p95": 0.0279
+    "mean": 0.0117,
+    "p95": 0.0256
    }
   },
   "sleeves": {
    "vertices": 362,
    "score": {
-    "mean": -0.0952,
+    "mean": -0.0926,
     "p95": 0.0
    },
    "gap_cm": {
-    "mean": 1.2523,
-    "p95": 3.2637
+    "mean": 1.2191,
+    "p95": 3.1032
    },
    "strain": {
-    "mean": 0.0008,
-    "p95": 0.0037
+    "mean": 0.0007,
+    "p95": 0.0033
    }
   }
  },
@@ -140,8 +140,8 @@
   "self": 0
  },
  "timing": {
-  "simulation_seconds": 47.3,
-  "total_seconds": 51.9,
-  "frames": 187
+  "simulation_seconds": 54.4,
+  "total_seconds": 59.8,
+  "frames": 190
  }
 }

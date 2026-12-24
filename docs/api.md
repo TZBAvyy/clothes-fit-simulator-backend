@@ -45,7 +45,7 @@ Response:
 
 ```json
 {
-  "id": "c80c6884-ea56-403c-b6cc-f58207b75799",
+  "id": "64d26b09-a538-4d42-9842-f94c05072d7b",
   "origin": "manual",
   "url": null,
   "status": "confirmed",
@@ -73,7 +73,7 @@ Response:
   },
   "tables": [],
   "job": null,
-  "created_at": "2026-12-24T07:25:21.346855Z"
+  "created_at": "2026-12-24T09:16:39.558411Z"
 }
 ```
 
@@ -195,7 +195,7 @@ Fits made earlier keep the values they were made with.
 
 ```json
 {
-  "id": "a1927c33-bd66-4701-8480-1d7d8a4888c9",
+  "id": "0ef902ad-3667-448a-9f69-6f20c33db70f",
   "preset_id": "neutral_average",
   "measurements": {
     "height_cm": {
@@ -215,7 +215,7 @@ Fits made earlier keep the values they were made with.
     "…": "…"
   },
   "achieved": null,
-  "created_at": "2026-12-24T07:25:21.365782Z"
+  "created_at": "2026-12-24T09:16:39.582664Z"
 }
 ```
 
@@ -236,9 +236,9 @@ Two measurements can each be in range and still not fit together. Then the fit's
 
 ```json
 {
-  "listing_id": "c80c6884-ea56-403c-b6cc-f58207b75799",
+  "listing_id": "64d26b09-a538-4d42-9842-f94c05072d7b",
   "size": "M",
-  "body_id": "a1927c33-bd66-4701-8480-1d7d8a4888c9"
+  "body_id": "0ef902ad-3667-448a-9f69-6f20c33db70f"
 }
 ```
 
@@ -247,9 +247,9 @@ drape fails.** The same shirt, body and fabric reuse a finished drape, so `job` 
 
 ```json
 {
-  "id": "00b15823-c4c3-425b-a5bf-356e6ea9c5ed",
-  "listing_id": "c80c6884-ea56-403c-b6cc-f58207b75799",
-  "body_id": "a1927c33-bd66-4701-8480-1d7d8a4888c9",
+  "id": "82b9306f-5c2c-407a-9d3f-c4f242f38748",
+  "listing_id": "64d26b09-a538-4d42-9842-f94c05072d7b",
+  "body_id": "0ef902ad-3667-448a-9f69-6f20c33db70f",
   "size": "M",
   "ease": {
     "regions": {
@@ -286,7 +286,7 @@ drape fails.** The same shirt, body and fabric reuse a finished drape, so `job` 
     "thresholds_status": "provisional"
   },
   "job": {
-    "id": "dcd3ef3f-e594-4f30-b2e7-8f9a90b8fb1f",
+    "id": "c53777b8-5165-46e9-8354-0c35216d7c3a",
     "kind": "drape",
     "status": "succeeded",
     "stage": null,
@@ -300,18 +300,18 @@ drape fails.** The same shirt, body and fabric reuse a finished drape, so `job` 
     ],
     "regions": {
       "chest": {
-        "vertices": 324,
+        "vertices": 326,
         "score": {
-          "mean": -0.0121,
-          "p95": 0.189
+          "mean": -0.0163,
+          "p95": 0.1614
         },
         "gap_cm": {
-          "mean": 0.7938,
-          "p95": 2.1719
+          "mean": 0.8091,
+          "p95": 2.0073
         },
         "strain": {
-          "mean": 0.0075,
-          "p95": 0.0235
+          "mean": 0.007,
+          "p95": 0.0223
         }
       },
       "…": "…"
@@ -333,13 +333,13 @@ drape fails.** The same shirt, body and fabric reuse a finished drape, so `job` 
     "garment": null,
     "timing": null,
     "urls": {
-      "garment.glb": "/v1/fits/00b15823-c4c3-425b-a5bf-356e6ea9c5ed/files/garment.glb",
-      "body.glb": "/v1/fits/00b15823-c4c3-425b-a5bf-356e6ea9c5ed/files/body.glb",
-      "vertex_data.bin": "/v1/fits/00b15823-c4c3-425b-a5bf-356e6ea9c5ed/files/vertex_data.bin",
-      "result.json": "/v1/fits/00b15823-c4c3-425b-a5bf-356e6ea9c5ed/files/result.json"
+      "garment.glb": "/v1/fits/82b9306f-5c2c-407a-9d3f-c4f242f38748/files/garment.glb",
+      "body.glb": "/v1/fits/82b9306f-5c2c-407a-9d3f-c4f242f38748/files/body.glb",
+      "vertex_data.bin": "/v1/fits/82b9306f-5c2c-407a-9d3f-c4f242f38748/files/vertex_data.bin",
+      "result.json": "/v1/fits/82b9306f-5c2c-407a-9d3f-c4f242f38748/files/result.json"
     }
   },
-  "created_at": "2026-12-24T07:25:21.467062Z"
+  "created_at": "2026-12-24T09:18:18.351842Z"
 }
 ```
 
@@ -388,7 +388,7 @@ const score = data.subarray(0, n), gap = data.subarray(n, 2 * n), strain = data.
 
 ```json
 {
-  "id": "dcd3ef3f-e594-4f30-b2e7-8f9a90b8fb1f",
+  "id": "c53777b8-5165-46e9-8354-0c35216d7c3a",
   "kind": "drape",
   "status": "succeeded",
   "stage": null,

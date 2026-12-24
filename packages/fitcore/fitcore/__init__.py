@@ -2,4 +2,4 @@
 
 # Part of the drape cache key. Raise it whenever garments, bodies, simulation settings or
 # analysis change, so that old results are not reused.
-PIPELINE_VERSION = "1"
+PIPELINE_VERSION = "2"
