@@ -1,0 +1,7 @@
+pit_to_pit_cm,chest_ease_cm,ease_label,result,device,resolution,chest_strain,chest_gap_cm,chest_score,waist_gap_cm,simulation_seconds,frames,warnings
+46,-7.8,too_tight,run,x86_64,2.0,0.0312,0.4687,0.3518,0.8173,540.3,2399,static_equilibrium
+49,-1.8,tight,run,x86_64,2.0,0.0176,0.6517,0.1457,1.9481,111.0,450,
+52,4.2,fitted,run,x86_64,2.0,0.0075,0.7938,-0.0121,2.5113,50.9,187,
+56,12.2,relaxed,run,x86_64,2.0,0.0044,1.1879,-0.0848,2.892,90.7,335,
+60,20.2,loose,run,x86_64,2.0,0.0048,1.5729,-0.1552,3.8547,85.7,299,
+64,28.2,loose,run,x86_64,2.0,0.0048,1.566,-0.1498,4.1914,149.3,323,

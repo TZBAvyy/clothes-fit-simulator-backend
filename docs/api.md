@@ -219,6 +219,13 @@ Fits made earlier keep the values they were made with.
 }
 ```
 
+How to measure, so that the numbers match the mannequin:
+
+- `chest_circ_cm`, `waist_circ_cm`, `hips_circ_cm`: around the body, level with the floor.
+- `shoulder_width_cm`: straight across, from the outer edge of one shoulder to the other.
+- `arm_length_cm`: a straight line from that shoulder edge to the thinnest part of the wrist, arm straight. A tape that follows
+  a bent arm gives a few centimetres more.
+
 `achieved` holds what the mannequin really measures. It is filled after the first real drape.
 
 Two measurements can each be in range and still not fit together. Then the fit's job fails with `body_unreachable`.

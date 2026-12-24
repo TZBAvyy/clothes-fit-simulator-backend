@@ -133,8 +133,12 @@ class BodyIn(Strict):
     chest_circ_cm: Centimetres | None = None
     waist_circ_cm: Centimetres | None = None
     hips_circ_cm: Centimetres | None = None
-    shoulder_width_cm: Centimetres | None = None
-    arm_length_cm: Centimetres | None = None
+    shoulder_width_cm: Centimetres | None = Field(
+        default=None, description="Straight across, from one outer shoulder edge to the other"
+    )
+    arm_length_cm: Centimetres | None = Field(
+        default=None, description="Straight line from the shoulder edge to the thinnest part of the wrist"
+    )
 
 
 class BodyOut(BaseModel):
