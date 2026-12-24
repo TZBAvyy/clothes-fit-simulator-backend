@@ -56,7 +56,8 @@ RUN git init -q /opt/warp && cd /opt/warp \
     && git remote add origin https://github.com/maria-korosteleva/NvidiaWarp-GarmentCode \
     && git fetch -q --depth 1 origin "$WARP_COMMIT" && git checkout -q FETCH_HEAD
 WORKDIR /opt/warp
-RUN python3 build_lib.py --cuda_path=/usr/local/cuda && test -f warp/bin/warp.so \
+# --no_standalone leaves out Warp's compiler for CPU kernels, which would need a separate LLVM download.
+RUN python3 build_lib.py --cuda_path=/usr/local/cuda --no_standalone && test -f warp/bin/warp.so \
     && rm -rf .git exts docs examples
 
 FROM cad AS gpu
