@@ -1,0 +1,10 @@
+{
+  "source": "Made-up example, drawn by a script",
+  "status": "needs_confirmation",
+  "garment_type": "tshirt",
+  "fabric": {},
+  "sizes": {
+    "M": {"pit_to_pit_cm": 54, "length_cm": 71.5, "shoulder_width_cm": 47, "sleeve_length_cm": 22},
+    "XL": {"pit_to_pit_cm": 60, "length_cm": 75.5, "shoulder_width_cm": 51, "sleeve_length_cm": 24}
+  }
+}

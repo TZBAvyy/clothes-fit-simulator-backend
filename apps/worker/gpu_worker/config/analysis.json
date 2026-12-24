@@ -1,0 +1,10 @@
+{
+  "status": "provisional",
+  "note": "Not validated. Strain is relative because the simulated fabric is not calibrated. The dead zone covers the 1 to 1.5% that a loose shirt stretches under its own weight.",
+  "strain_dead_zone": 0.015,
+  "strain_full_tight": 0.06,
+  "gap_fitted_cm": 1.0,
+  "gap_full_loose_cm": 6.0,
+  "band_half_height_cm": 5.0,
+  "minimum_region_vertices": 10
+}

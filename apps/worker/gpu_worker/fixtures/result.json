@@ -1,0 +1,147 @@
+{
+ "is_simulated": true,
+ "simulator": "warp",
+ "device": "x86_64",
+ "warnings": [],
+ "regions": {
+  "chest": {
+   "vertices": 326,
+   "score": {
+    "mean": -0.0163,
+    "p95": 0.1614
+   },
+   "gap_cm": {
+    "mean": 0.8091,
+    "p95": 2.0073
+   },
+   "strain": {
+    "mean": 0.007,
+    "p95": 0.0223
+   }
+  },
+  "waist": {
+   "vertices": 317,
+   "score": {
+    "mean": -0.321,
+    "p95": 0.0
+   },
+   "gap_cm": {
+    "mean": 2.4973,
+    "p95": 5.335
+   },
+   "strain": {
+    "mean": 0.0021,
+    "p95": 0.0063
+   }
+  },
+  "hips": {
+   "vertices": 324,
+   "score": {
+    "mean": -0.0108,
+    "p95": 0.0
+   },
+   "gap_cm": {
+    "mean": 0.5681,
+    "p95": 1.2691
+   },
+   "strain": {
+    "mean": 0.0041,
+    "p95": 0.0088
+   }
+  },
+  "shoulders": {
+   "vertices": 297,
+   "score": {
+    "mean": 0.0421,
+    "p95": 0.2358
+   },
+   "gap_cm": {
+    "mean": 0.46,
+    "p95": 1.0301
+   },
+   "strain": {
+    "mean": 0.0117,
+    "p95": 0.0256
+   }
+  },
+  "sleeves": {
+   "vertices": 362,
+   "score": {
+    "mean": -0.0926,
+    "p95": 0.0
+   },
+   "gap_cm": {
+    "mean": 1.2191,
+    "p95": 3.1032
+   },
+   "strain": {
+    "mean": 0.0007,
+    "p95": 0.0033
+   }
+  }
+ },
+ "thresholds_status": "provisional",
+ "vertex_data": {
+  "file": "vertex_data.bin",
+  "vertex_count": 2511,
+  "fields": [
+   "score",
+   "gap_cm",
+   "strain"
+  ],
+  "dtype": "float32",
+  "byte_order": "little",
+  "layout": "one array per field, one after another"
+ },
+ "body": {
+  "requested": {
+   "height_cm": 172.0,
+   "chest_circ_cm": 99.8,
+   "waist_circ_cm": 85.1,
+   "hips_circ_cm": 103.4,
+   "shoulder_width_cm": 42.6,
+   "arm_length_cm": 49.9
+  },
+  "achieved": {
+   "height_cm": 172.0,
+   "chest_circ_cm": 99.8,
+   "waist_circ_cm": 85.1,
+   "hips_circ_cm": 103.4,
+   "shoulder_width_cm": 42.6,
+   "arm_length_cm": 49.9
+  }
+ },
+ "garment": {
+  "requested": {
+   "armhole_depth_cm": 22.52,
+   "hem_width_cm": 52.0,
+   "length_cm": 72.0,
+   "neck_drop_cm": 9.0,
+   "neck_width_cm": 18.2,
+   "pit_to_pit_cm": 52.0,
+   "shoulder_width_cm": 45.0,
+   "sleeve_length_cm": 21.0,
+   "sleeve_opening_cm": 18.02
+  },
+  "built": {
+   "armhole_depth_cm": 22.52,
+   "hem_width_cm": 52.0,
+   "length_cm": 72.0,
+   "neck_drop_cm": 8.99,
+   "neck_width_cm": 18.2,
+   "pit_to_pit_cm": 52.0,
+   "shoulder_width_cm": 45.0,
+   "sleeve_length_cm": 21.0,
+   "sleeve_opening_cm": 18.02
+  }
+ },
+ "collisions": {
+  "body": 0,
+  "self": 0
+ },
+ "timing": {
+  "simulation_seconds": 54.4,
+  "total_seconds": 59.8,
+  "frames": 190
+ }
+}

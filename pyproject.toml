@@ -1,0 +1,27 @@
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+src = ["apps/api", "apps/worker", "packages/fitcore", "eval"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "UP045", "UP007", "B905", "RUF005", "RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["E402", "E501"]
+"eval/report.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fitapi", "fitcore", "garments", "gpu_worker"]
+
+[tool.pytest.ini_options]
+addopts = "-m 'not gpu and not live and not cpu_sim' --import-mode=importlib"
+filterwarnings = [
+  "ignore::PendingDeprecationWarning:pygarment",
+  "ignore::PendingDeprecationWarning:numpy",
+]
+markers = [
+  "gpu: needs an NVIDIA GPU and the Warp fork",
+  "cpu_sim: runs the real simulator on CPU; needs the Warp fork and takes minutes",
+  "live: calls the real AI provider and costs money",
+]

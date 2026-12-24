@@ -1,0 +1,4 @@
+listing,input,provider,result,status_ok,garment_type_ok,fabric_ok,labelled,correct,wrong,missing,invented
+example-body-chart,page,fake,run,True,True,True,0,0,0,0,0
+example-chart-image,image,fake,not run,,,,,,,,
+example-inches-table,page,fake,run,True,True,True,12,12,0,0,0

@@ -1,0 +1,11 @@
+{
+  "source": "Made-up example, not a real listing",
+  "status": "needs_confirmation",
+  "garment_type": "tshirt",
+  "fabric": {"cotton": 60, "polyester": 40},
+  "sizes": {
+    "S": {"pit_to_pit_cm": 49.53, "length_cm": 69.85, "shoulder_width_cm": 43.18, "sleeve_length_cm": 20.32},
+    "M": {"pit_to_pit_cm": 53.34, "length_cm": 72.39, "shoulder_width_cm": 45.72, "sleeve_length_cm": 20.96},
+    "L": {"pit_to_pit_cm": 57.15, "length_cm": 74.93, "shoulder_width_cm": 48.26, "sleeve_length_cm": 21.59}
+  }
+}

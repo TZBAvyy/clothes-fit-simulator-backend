@@ -1,0 +1,7 @@
+pit_to_pit_cm,chest_ease_cm,ease_label,result,device,resolution,chest_strain,chest_gap_cm,chest_score,waist_gap_cm,simulation_seconds,frames,warnings
+46,-7.8,too_tight,not run,,,,,,,,,
+49,-1.8,tight,not run,,,,,,,,,
+52,4.2,fitted,not run,,,,,,,,,
+56,12.2,relaxed,not run,,,,,,,,,
+60,20.2,loose,not run,,,,,,,,,
+64,28.2,loose,not run,,,,,,,,,

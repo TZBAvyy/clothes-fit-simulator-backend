@@ -1,0 +1,20 @@
+{
+  "status": "provisional",
+  "note": "Chosen by judgement, not validated against wearers. Values are cm unless stated.",
+  "default_stretch_percent": {"tshirt": 10},
+  "usable_stretch_fraction": 0.5,
+  "minimum_usable_stretch": 0.01,
+  "regions": {
+    "chest": {"tight_below": 3, "relaxed_from": 9, "loose_from": 18},
+    "waist": {"tight_below": 3, "relaxed_from": 12, "loose_from": 24},
+    "hips": {"tight_below": 2, "relaxed_from": 9, "loose_from": 18},
+    "shoulder": {"too_tight_below": -4, "tight_below": -1.5, "relaxed_from": 3, "loose_from": 8},
+    "sleeve": {"too_tight_below": -7, "tight_below": -3, "relaxed_from": 3, "loose_from": 7}
+  },
+  "short_sleeve_below_arm_fraction": 0.75,
+  "body_levels": {
+    "note": "Drop from the shoulder neck point as a fraction of height, from the mean GarmentCode body",
+    "waist_drop": 0.2145,
+    "hips_drop": 0.351
+  }
+}

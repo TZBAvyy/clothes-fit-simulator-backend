@@ -1,0 +1,112 @@
+# make up       API, extraction worker and Redis
+# make up-fake  the same plus the fake drape worker, for a laptop
+# make up-gpu   the same plus the real drape worker, for a machine with an NVIDIA GPU
+#
+# A name without a value is taken from the shell or from .env, and left out if it is in neither.
+
+x-storage: &storage
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+  STORAGE_DIR: /storage
+  STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+  S3_BUCKET:
+  S3_PREFIX:
+  S3_ENDPOINT_URL:
+  AWS_ACCESS_KEY_ID:
+  AWS_SECRET_ACCESS_KEY:
+  AWS_DEFAULT_REGION:
+
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 15
+
+  api:
+    build: &api-build
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: api
+    image: garment-fit-api
+    restart: unless-stopped
+    ports: ["${API_PORT:-8000}:8000"]
+    environment:
+      <<: *storage
+      DATABASE_URL: sqlite:////db/fit.db
+      SIMULATOR: ${SIMULATOR:-fake}
+      CORS_ORIGINS:
+      RATE_LIMIT_PER_MINUTE:
+      MAX_UPLOAD_BYTES:
+      DRAPE_TIMEOUT_SECONDS:
+      EXTRACT_TIMEOUT_SECONDS:
+    volumes: ["db:/db", "storage:/storage"]
+    depends_on:
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/readyz')"]
+      interval: 5s
+      retries: 12
+
+  extract-worker:
+    build: *api-build
+    image: garment-fit-api
+    command: ["python", "-m", "fitapi.extraction.worker"]
+    restart: unless-stopped
+    environment:
+      <<: *storage
+      LLM_PROVIDER:
+      LLM_MODEL:
+      ANTHROPIC_API_KEY:
+      FAKE_LLM_RESPONSE:
+    volumes: ["storage:/storage"]
+    depends_on:
+      redis: {condition: service_healthy}
+
+  fake-worker:
+    profiles: [fake]
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+      target: fake
+    image: garment-fit-fake-worker
+    restart: unless-stopped
+    environment:
+      <<: *storage
+      SIMULATOR: fake
+      FAKE_STAGE_SECONDS:
+    volumes: ["storage:/storage"]
+    depends_on:
+      redis: {condition: service_healthy}
+
+  gpu-worker:
+    profiles: [gpu]
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+      target: gpu
+    image: garment-fit-gpu-worker
+    restart: unless-stopped
+    init: true
+    environment:
+      <<: *storage
+      SIMULATOR: warp
+      SIM_TIMEOUT_SECONDS:
+      SIM_RESOLUTION:
+      SIM_MAX_STEPS:
+      SIM_ALLOW_CPU:
+      # EGL needs the graphics part of the driver as well as the compute part.
+      NVIDIA_DRIVER_CAPABILITIES: all
+    volumes: ["storage:/storage", "warp-cache:/home/app/.cache"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+    depends_on:
+      redis: {condition: service_healthy}
+
+volumes:
+  db:
+  storage:
+  warp-cache:
